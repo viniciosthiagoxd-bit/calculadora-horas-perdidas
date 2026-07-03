@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Produtividade</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eceff3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    width:480px;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#222;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.contador{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    margin-top:10px;
+}
+
+.contador button{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:10px;
+    background:#0d6efd;
+    color:white;
+    font-size:26px;
+    cursor:pointer;
+}
+
+.contador button:hover{
+    background:#0b5ed7;
+}
+
+#qtd{
+    font-size:28px;
+    font-weight:bold;
+    width:60px;
+    text-align:center;
+}
+
+.resultado{
+
+    margin-top:30px;
+    background:#f8f9fa;
+    border-radius:10px;
+    padding:20px;
+    line-height:2;
+    border-left:6px solid #198754;
+
+}
+
+.valor{
+
+    color:#198754;
+    font-weight:bold;
+    font-size:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>📊 Calculadora de Produtividade</h1>
+
+<label>Quantidade de Funcionários</label>
+
+<div class="contador">
+
+<button onclick="alterar(-1)">−</button>
+
+<span id="qtd">1</span>
+
+<button onclick="alterar(1)">+</button>
+
+</div>
+
+<label>Minutos perdidos por funcionário por dia</label>
+<input type="number" id="minutos" value="10" oninput="calcular()">
+
+<label>Dias trabalhados por mês</label>
+<input type="number" id="dias" value="22" oninput="calcular()">
+
+<label>Salário mensal de cada funcionário (R$)</label>
+<input type="number" id="salario" value="2500" oninput="calcular()">
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+let funcionarios = 1;
+
+function alterar(valor){
+
+    funcionarios += valor;
+
+    if(funcionarios < 1)
+        funcionarios = 1;
+
+    document.getElementById("qtd").innerHTML = funcionarios;
+
+    calcular();
+
+}
+
+function moeda(v){
+
+    return v.toLocaleString("pt-BR",{
+        style:"currency",
+        currency:"BRL"
+    });
+
+}
+
+function calcular(){
+
+let minutos = Number(document.getElementById("minutos").value);
+
+let dias = Number(document.getElementById("dias").value);
+
+let salario = Number(document.getElementById("salario").value);
+
+// Jornada padrão brasileira
+let horasMes = 220;
+
+// Valor da hora
+let valorHora = salario / horasMes;
+
+// Horas perdidas por funcionário
+let horasPerdidasFuncionario = (minutos * dias) / 60;
+
+// Horas perdidas total
+let horasPerdidasTotal = horasPerdidasFuncionario * funcionarios;
+
+// Prejuízo mensal
+let prejuizoMes = horasPerdidasTotal * valorHora;
+
+// Prejuízo anual
+let prejuizoAno = prejuizoMes * 12;
+
+document.getElementById("resultado").innerHTML = `
+
+<b>👥 Funcionários:</b> ${funcionarios}<br>
+
+<b>⏱️ Horas perdidas por mês:</b> ${horasPerdidasTotal.toFixed(2)} horas<br>
+
+<b>📆 Horas perdidas por ano:</b> ${(horasPerdidasTotal*12).toFixed(2)} horas<br><br>
+
+<b>💸 Empresa paga por mês sem retorno:</b><br>
+<span class="valor">${moeda(prejuizoMes)}</span><br><br>
+
+<b>💰 Empresa paga por ano sem retorno:</b><br>
+<span class="valor">${moeda(prejuizoAno)}</span>
+
+`;
+
+}
+
+calcular();
+
+</script>
+
+</body>
+</html>
